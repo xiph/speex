@@ -465,7 +465,7 @@ int main(int argc, char **argv)
    int close_in=0;
    int eos=0;
    int forceMode=-1;
-   int audio_size=0;
+   spx_int32_t audio_size=0;
    float loss_percent=-1;
    SpeexStereoState stereo = SPEEX_STEREO_STATE_INIT;
    int channels=-1;
