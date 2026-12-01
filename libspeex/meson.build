@@ -53,7 +53,7 @@ libspeex = library('speex', speex_sources, speex_config_types_h,
   include_directories: [config_inc, speex_incs],
   dependencies: [fft_dep, libm],
   gnu_symbol_visibility: 'hidden',
-  vs_module_defs: 'speex.def',
+  vs_module_defs: speex_def,
   version: libversion,
   install: true)
 

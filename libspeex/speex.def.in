@@ -11,13 +11,11 @@ EXPORTS
 ;
 speex_encoder_init
 speex_encoder_destroy
-speex_encode
-speex_encode_int
+@SPEEX_FLOAT_API_SYMBOLS@speex_encode_int
 speex_encoder_ctl
 speex_decoder_init
 speex_decoder_destroy
-speex_decode
-speex_decode_int
+@SPEEX_FLOAT_API_SYMBOLS@speex_decode_int
 speex_decoder_ctl
 speex_mode_query
 speex_lib_ctl
@@ -73,8 +71,6 @@ speex_header_free
 speex_stereo_state_init
 speex_stereo_state_reset
 speex_stereo_state_destroy
-speex_encode_stereo
-speex_encode_stereo_int
-speex_decode_stereo
-speex_decode_stereo_int
+@SPEEX_FLOAT_API_SYMBOLS@speex_encode_stereo_int
+@SPEEX_FLOAT_API_SYMBOLS@speex_decode_stereo_int
 speex_std_stereo_request_handler
