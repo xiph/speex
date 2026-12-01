@@ -180,6 +180,25 @@ cdata.set('DISABLE_FLOAT_API', opt_disable_float_api)
 cdata.set('FIXED_POINT_DEBUG', opt_fixed_point_debug)
 cdata.set('ENABLE_VALGRIND', opt_valgrind)
 
+# When the float API is disabled (fixed-point-only builds), speex_encode,
+# speex_decode, speex_encode_stereo and speex_decode_stereo are not compiled
+# (they are guarded by #ifndef DISABLE_FLOAT_API). The export definition file
+# must not list them, otherwise MSVC/Windows linking fails with unresolved
+# externals (LNK2001/LNK1120). Generate the .def from a template, including
+# those four symbols only when the float API is enabled.
+speex_float_api_defines = ''
+if not opt_disable_float_api
+  speex_float_api_defines = 'speex_encode\nspeex_decode\nspeex_encode_stereo\nspeex_decode_stereo\n'
+endif
+
+speex_def = configure_file(
+  input: 'libspeex/speex.def.in',
+  output: 'speex.def',
+  configuration: configuration_data({
+    'SPEEX_FLOAT_API_SYMBOLS': speex_float_api_defines,
+  }),
+)
+
 subdir('doc')
 subdir('include/speex')
 subdir('libspeex')
