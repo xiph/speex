@@ -426,8 +426,8 @@ int main(int argc, char **argv)
    int option_index = 0;
    char *inFile, *outFile;
    FILE *fin, *fout=NULL;
-   short out[MAX_FRAME_SIZE];
-   short output[MAX_FRAME_SIZE];
+   spx_int16_t out[MAX_FRAME_SIZE];
+   spx_int16_t output[MAX_FRAME_SIZE];
    int frame_size=0, granule_frame_size=0;
    void *st=NULL;
    SpeexBits bits;
@@ -751,12 +751,12 @@ int main(int argc, char **argv)
                      {
 #if defined WIN32 || defined _WIN32
                         if (strlen(outFile)==0)
-                           WIN_Play_Samples (out+frame_offset*channels, sizeof(short) * new_frame_size*channels);
+                           WIN_Play_Samples (out+frame_offset*channels, sizeof(spx_int16_t) * new_frame_size*channels);
                         else
 #endif
-                           fwrite(out+frame_offset*channels, sizeof(short), new_frame_size*channels, fout);
+                           fwrite(out+frame_offset*channels, sizeof(spx_int16_t), new_frame_size*channels, fout);
 
-                        audio_size+=sizeof(short)*new_frame_size*channels;
+                        audio_size+=sizeof(spx_int16_t)*new_frame_size*channels;
                      }
                   }
                }
